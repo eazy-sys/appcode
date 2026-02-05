@@ -1,0 +1,22 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: fastapi-ml-deployment
+  labels:
+    app: fastapi-ml
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: fastapi-ml
+  template:
+    metadata:
+      labels:
+        app: fastapi-ml
+    spec:
+      containers:
+        - name: fastapi-ml-container
+          image: fastapi-ml-app:latest
+          imagePullPolicy: IfNotPresent
+          ports:
+            - containerPort: 8000
